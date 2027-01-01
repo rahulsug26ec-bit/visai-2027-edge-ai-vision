@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e1b4b,50:4c1d95,100:0891b2&height=200&section=header&text=NEXVISION&fontSize=52&fontColor=ffffff&desc=Ultra-Low-Cost%20Edge%20AI%20Vision%20on%20ESP32-S3&descAlignY=70&descSize=18&animation=fadeIn" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0f0c29,40:302b63,100:00d4ff&height=260&section=header&text=NEXVISION&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Edge%20AI%20Vision%20%E2%80%A2%20ESP32-S3%20%E2%80%A2%20VISAI%202027&descAlignY=62&descSize=20&animation=twinkling&stroke=00d4ff&strokeWidth=1" width="100%" />
 
-<img src="https://img.shields.io/badge/Status-In%20Progress-f59e0b?style=for-the-badge" />
+<a href="#"><img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=22&duration=3000&pause=800&color=00D4FF&center=true&vCenter=true&width=720&lines=See.+Think.+Decide.+On+a+%E2%82%B91%2C000+chip.;Real-time+PASS+%2F+DEFECT+inspection;No+PC.+No+GPU.+No+cloud.;Built+for+Ashok+Leyland+PS+01" alt="typing" /></a>
+
+<img src="https://img.shields.io/badge/Status-In%20Progress-f59e0b?style=for-the-badge&labelColor=0f0c29" />
 <img src="https://img.shields.io/badge/VISAI-2027-7c3aed?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Ashok%20Leyland-PS%2001-0891b2?style=for-the-badge" />
 <br/>
@@ -15,7 +17,7 @@
 
 </div>
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
 
 ## 🎯 Problem
 Industrial machine-vision stations need costly computers and smart cameras, so they can't cover every checkpoint on a production line.
@@ -28,6 +30,8 @@ Industrial machine-vision stations need costly computers and smart cameras, so t
 | Response | Sub-second |
 | Output | On-device display + Wi-Fi relay to a central processor |
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
+
 ## 💡 Our idea
 A camera-based **first-line quality gate** that classifies each part as **PASS** or **DEFECT** in real time:
 - 🟢 Green LED = pass  
@@ -37,8 +41,11 @@ A camera-based **first-line quality gate** that classifies each part as **PASS**
 
 It complements, not replaces, certified inspectors.
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
+
 ## 🧠 How it works
 ```mermaid
+%%{init: {"theme":"dark","themeVariables":{"primaryColor":"#302b63","primaryTextColor":"#ffffff","primaryBorderColor":"#00d4ff","lineColor":"#00d4ff"}}}%%
 flowchart LR
     A[📷 OV2640 camera] --> B[ESP32-S3<br/>pre-process]
     B --> C[int8 CNN<br/>TFLite Micro / ESP-DL]
@@ -47,6 +54,8 @@ flowchart LR
     C --> F[📟 OLED verdict]
     C -->|MQTT over Wi-Fi| G[🖥️ Raspberry Pi<br/>central dashboard]
 ```
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
 
 ## 🔩 Hardware (prototype, approx. Dec 2026 prices)
 | Part | Approx. cost |
@@ -59,6 +68,8 @@ flowchart LR
 | Fixture / enclosure | ₹300 |
 | **Total per unit** | **≈ ₹2,050 – ₹2,150** |
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
+
 ## 🗺️ Roadmap
 - [x] Problem study and idea submitted to VISAI 2027
 - [ ] Set up ESP32-S3 toolchain and camera test
@@ -69,8 +80,12 @@ flowchart LR
 - [ ] Build inspection fixture with lighting
 - [ ] Validation results, demo video, final presentation (24 Feb 2027)
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
+
 ## 📊 Results
 *To be added after prototype testing.*
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
 
 ## 👥 Team NEXVISION
 **Francis Xavier Engineering College, Tirunelveli · B.E. ECE**
@@ -78,9 +93,17 @@ flowchart LR
 - **Muthumathi M**
 - **Manju Sri Valli M**
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
+
 ## 📚 References
 - Espressif Systems, ESP32-S3 Technical Reference Manual and ESP-DL documentation
 - TensorFlow Lite for Microcontrollers documentation
 - Edge Impulse documentation: training and deploying image classifiers to microcontrollers
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0891b2,50:4c1d95,100:1e1b4b&height=100&section=footer" width="100%" />
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&size=16&duration=4000&pause=1000&color=A78BFA&center=true&vCenter=true&width=500&lines=Build+%3E+Sign+up" />
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:00d4ff,60:302b63,100:0f0c29&height=140&section=footer&animation=twinkling" width="100%" />
