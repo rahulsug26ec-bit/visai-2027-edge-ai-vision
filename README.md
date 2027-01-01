@@ -113,13 +113,15 @@ Candidate tools: TensorFlow / Edge Impulse for training, TensorFlow Lite for Mic
 ## 🗺️ Implementation roadmap
 | Stage | Status |
 |:--|:--|
-| Problem study and abstract submitted to VISAI 2027 | ✅ Done |
-| System architecture and hardware selection | 🔵 Current focus (design stage) |
-| Parts and toolchain | ⏳ Planned (not ordered yet) |
-| Image collection and labelling | ⏳ Planned |
-| Model training, validation, INT8 quantisation | ⏳ Planned |
-| ESP32-S3 deployment and firmware (camera, outputs, Wi-Fi) | ⏳ Planned |
-| On-device testing and validation | ⏳ Planned |
+| Problem study | ✅ Done |
+| Project proposal (VISAI 2027 abstract) | ✅ Done |
+| System architecture | 📄 Documented (proposed) |
+| Hardware selection | 🔵 In progress: shortlist prepared; final selection and purchasing pending |
+| Firmware | ⏳ Planned |
+| Dataset | ⏳ Planned |
+| AI model | ⏳ Planned |
+| Physical prototype | ⏳ Not completed |
+| Measured performance | ⏳ Pending (published only after real tests) |
 | Demo video | ⏳ Planned |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
