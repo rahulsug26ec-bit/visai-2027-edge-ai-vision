@@ -1,26 +1,26 @@
-# 📸 Dataset & Model
+# 📸 Software & AI Workflow (proposed)
 
-> Status: **planned method**. No dataset collected and no model trained yet. Numbers below are targets, not results.
+> Status: **DESIGN STAGE**. No images collected and no model trained yet. Numbers below are targets, not results.
+
+## Workflow
+1. **Image collection and labelling** – same camera, angle, background and lighting as the station
+2. **Lightweight CNN training** – small CNN or transfer learning (e.g. MobileNet-style)
+3. **Model validation** – on a held-out test set never used for training
+4. **Optimisation and INT8 quantisation**
+5. **ESP32-S3 deployment** – TensorFlow Lite for Microcontrollers or ESP-DL
+6. **On-device inference testing**
 
 ## Dataset plan
-- 2 classes: `pass`, `defect` (one simple, clearly visible defect type first)
-- 300+ images per class, captured with the same camera, angle, background and lighting as deployment
-- Split: 70% train · 15% validation · 15% test (test images never used for training)
-- Stored in `dataset/` with a short `README` describing how each image was taken
+- Classes: `pass` and `alert` (component missing, incorrect orientation, or a defined visible defect)
+- Target: 300+ images per class to start
+- Split: 70% train · 15% validation · 15% test
+- A short `dataset/README` will describe how images were captured (only once real images exist)
 
-## Model plan
-| Step | Plan |
-|:--|:--|
-| Tool | Edge Impulse (free tier) or TensorFlow → TFLite Micro |
-| Input | 96×96 |
-| Architecture | MobileNetV2-style transfer learning |
-| Quantisation | int8 |
-| Deploy | Arduino library / ESP-DL on ESP32-S3 |
-
-## What will be measured (and published only when measured)
+## Targets (not results)
 | Metric | Target | Measured |
 |:--|:--|:--|
-| Test accuracy | > 95% | — |
-| Inference latency | < 1,000 ms | — |
-| Model size (flash) | fits on board | — |
-| Peak RAM | fits PSRAM | — |
+| Classification accuracy | > 95% | — |
+| On-device inference time | < 1 s | — |
+| Model fits flash / PSRAM | yes | — |
+
+See [VALIDATION_PLAN.md](VALIDATION_PLAN.md) for how these will be measured.

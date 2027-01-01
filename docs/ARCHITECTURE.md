@@ -1,42 +1,58 @@
-# 🧠 System Architecture
+# 🧠 System Architecture (proposed)
 
-> Status: **design stage**. This describes the planned system. Nothing here is a measured result.
+> Status: **DESIGN STAGE**. This describes the proposed system. Nothing here is implemented or measured.
 
-## Block diagram
+## Five-stage pipeline
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryColor":"#302b63","primaryTextColor":"#ffffff","primaryBorderColor":"#00d4ff","lineColor":"#00d4ff"}}}%%
 flowchart LR
-    L[💡 LED ring light] -.uniform light.-> P((Part))
-    P --> CAM[📷 OV2640]
-    CAM -->|DVP| MCU[ESP32-S3<br/>8 MB PSRAM]
-    MCU --> PRE[Resize + grayscale/RGB<br/>96×96]
-    PRE --> NN[int8 CNN<br/>TFLite Micro / ESP-DL]
-    NN --> DEC{PASS / DEFECT}
-    DEC --> IO[🟢🔴 LEDs + buzzer]
-    DEC --> OLED[📟 OLED I2C]
-    DEC -->|MQTT over Wi-Fi| BRK[(Broker)]
-    BRK --> DASH[🖥️ Dashboard]
+    L["💡 Controlled lighting"] -.-> P(("Component"))
+    P --> A["1 · CAPTURE<br/>OV2640"]
+    A --> B["2 · PROCESS<br/>crop · resize · normalise"]
+    B --> C["3 · INFER<br/>quantised CNN on ESP32-S3"]
+    C --> D{"4 · DECIDE<br/>class + confidence"}
+    D -->|PASS| G["🟢 Green LED"]
+    D -->|ALERT| R["🔴 Red LED + buzzer"]
+    D -->|below threshold| M["🟡 Manual verification"]
+    D -. Wi-Fi .-> RP["🖥️ Raspberry Pi (optional)<br/>monitoring · logging · defect trends"]
 ```
 
-## Inference pipeline (planned)
+| Stage | Proposed behaviour |
+|:--|:--|
+| 1. CAPTURE | OV2640 captures the automotive component image at a fixed position |
+| 2. PROCESS | Crop to the region of interest, resize to the model input, normalise |
+| 3. INFER | Lightweight INT8-quantised CNN runs locally on the ESP32-S3 |
+| 4. DECIDE | Compare the predicted class and confidence with a threshold |
+| 5. INDICATE | PASS (green LED), ALERT (red LED + buzzer), or manual verification |
+
+## Device roles
+| Device | Role |
+|:--|:--|
+| ESP32-S3 | Proposed image processing and **all** AI inference |
+| Raspberry Pi | **Optional** central monitoring, logging and defect-trend analysis. Not required for inference |
+| Wi-Fi | Communication of inspection results |
+
+## Inference sequence (proposed)
 ```mermaid
 sequenceDiagram
     participant C as Camera
     participant M as ESP32-S3
     participant N as Model
-    participant O as Outputs
+    participant O as Indicators
+    participant R as Raspberry Pi (optional)
     C->>M: capture frame
-    M->>M: crop + resize to 96×96
+    M->>M: crop + resize + normalise
     M->>N: run inference
     N-->>M: class + confidence
-    M->>O: LED / buzzer / OLED
-    M-->>O: publish result (MQTT)
+    M->>O: PASS / ALERT / manual check
+    M-->>R: result over Wi-Fi
 ```
 
 ## Design choices
-| Choice | Why |
+| Choice | Reason |
 |:--|:--|
-| ESP32-S3 | AI vector instructions + PSRAM at ~₹1,000 |
-| 96×96 input | fits RAM and keeps latency low |
-| int8 quantisation | ~4× smaller model, faster on MCU |
-| MQTT | lightweight, standard for IoT dashboards |
+| ESP32-S3 | Vector instructions for AI workloads and PSRAM on a low-cost board |
+| Small input size (e.g. 96×96) | Fits memory and keeps inference time low |
+| INT8 quantisation | Smaller model and faster inference on a microcontroller |
+| Confidence threshold | Sends uncertain cases to a person instead of forcing a verdict |
+| Wi-Fi to optional Raspberry Pi | Central logging without moving inference off the device |
