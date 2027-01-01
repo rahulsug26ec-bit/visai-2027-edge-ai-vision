@@ -2,9 +2,9 @@
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f0c29,50:302b63,100:0E7490&height=260&section=header&text=NEXVISION&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Edge%20AI%20Vision%20%E2%80%A2%20ESP32-S3%20%E2%80%A2%20VISAI%202027&descAlignY=62&descSize=20&animation=twinkling" width="100%" />
 
-<a href="#"><img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=22&duration=3000&pause=800&color=00D4FF&center=true&vCenter=true&width=720&lines=See.+Think.+Decide.+On+a+%E2%82%B91%2C000+chip.;Real-time+PASS+%2F+DEFECT+inspection;No+PC.+No+GPU.+No+cloud.;Built+for+Ashok+Leyland+PS+01" alt="typing" /></a>
+<a href="#"><img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=22&duration=3000&pause=800&color=00D4FF&center=true&vCenter=true&width=720&lines=See.+Think.+Decide.+On+a+%E2%82%B91%2C000+chip.;Real-time+PASS+%2F+DEFECT+inspection;On-device+AI+%E2%80%94+no+cloud+inference.;Built+for+Ashok+Leyland+PS+01" alt="typing" /></a>
 
-<img src="https://img.shields.io/badge/Status-In%20Progress-f59e0b?style=for-the-badge&labelColor=0f0c29" />
+<img src="https://img.shields.io/badge/Status-Design%20Stage-f59e0b?style=for-the-badge&labelColor=0f0c29" />
 <img src="https://img.shields.io/badge/VISAI-2027-7c3aed?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Ashok%20Leyland-PS%2001-0891b2?style=for-the-badge" />
 <br/>
@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/C%2FC++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" />
 <img src="https://img.shields.io/badge/MQTT-660066?style=for-the-badge&logo=mqtt&logoColor=white" />
 
-**Real-time pass / defect inspection, fully on a ~₹1,000 microcontroller. No PC, no GPU, no cloud.**
+**Real-time pass / defect inspection on a ~₹1,000 microcontroller.** AI inference runs locally on the ESP32-S3, without requiring a PC, GPU or cloud-based inference. An optional Raspberry Pi dashboard receives monitoring data.
 
 </div>
 
@@ -37,7 +37,7 @@ A camera-based **first-line quality gate** that classifies each part as **PASS**
 - 🟢 Green LED = pass  
 - 🔴 Red LED + buzzer = alert  
 - 📟 Verdict on a 0.96" OLED  
-- 📡 Result sent over Wi-Fi (MQTT) to a central Raspberry Pi dashboard
+- 📡 Result sent over Wi-Fi (MQTT) to an optional Raspberry Pi monitoring dashboard
 
 It complements, not replaces, certified inspectors.
 
@@ -52,7 +52,7 @@ flowchart LR
     C -->|PASS| D[🟢 Green LED]
     C -->|DEFECT| E[🔴 Red LED + buzzer]
     C --> F[📟 OLED verdict]
-    C -->|MQTT over Wi-Fi| G[🖥️ Raspberry Pi<br/>central dashboard]
+    C -->|MQTT over Wi-Fi| G[🖥️ Raspberry Pi<br/>optional monitoring dashboard]
 ```
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
@@ -86,8 +86,8 @@ flowchart LR
 | Stage | Status |
 |:--|:--|
 | Problem study & idea submitted | ✅ Done |
-| Parts & toolchain | 🟡 In progress (Jan 2027) |
-| Firmware (camera, outputs, MQTT) | ⏳ Planned |
+| Parts & toolchain | ⏳ Planned (parts list ready, not ordered yet) |
+| Firmware (camera, outputs, MQTT) | ⏳ Planned (proposed design only) |
 | Dataset & model | ⏳ Planned |
 | Measured accuracy / latency / memory | ⏳ Published only after real tests |
 | Demo video | ⏳ Planned |
