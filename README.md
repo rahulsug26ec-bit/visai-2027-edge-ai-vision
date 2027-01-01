@@ -26,8 +26,8 @@ Industrial machine-vision stations need costly computers and smart cameras, so t
 | Requirement | Target |
 |---|---|
 | Inference | 100% on-chip |
-| Accuracy | > 95% |
-| Response | Sub-second |
+| Accuracy | > 95% (target) |
+| Response | Sub-second (target) |
 | Output | On-device display + Wi-Fi relay to a central processor |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
@@ -82,8 +82,33 @@ flowchart LR
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
 
+## ✅ Status
+| Stage | Status |
+|:--|:--|
+| Problem study & idea submitted | ✅ Done |
+| Parts & toolchain | 🟡 In progress (Jan 2027) |
+| Firmware (camera, outputs, MQTT) | ⏳ Planned |
+| Dataset & model | ⏳ Planned |
+| Measured accuracy / latency / memory | ⏳ Published only after real tests |
+| Demo video | ⏳ Planned |
+
+## 📚 Docs
+- [Architecture](docs/ARCHITECTURE.md)
+- [Hardware & pin plan](docs/HARDWARE.md)
+- [Dataset & model plan](docs/DATASET_AND_MODEL.md)
+
+## 🛠️ Setup (planned toolchain)
+1. Install Arduino IDE 2 and add the **esp32 by Espressif** board package
+2. Select *ESP32S3 Dev Module*, enable **PSRAM: OPI**
+3. Flash `firmware/` (coming soon)
+
+## ⚠️ Limitations (known up front)
+- One defect type per trained model; new parts need new data
+- Sensitive to lighting changes, so a fixed light fixture is part of the design
+- A first-line screening gate, not a replacement for certified inspection
+
 ## 📊 Results
-*To be added after prototype testing.*
+*Measured results will appear here after prototype testing. No estimated numbers are shown as results.*
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00d4ff,50:7c3aed,100:00d4ff&height=3" width="100%" />
 
