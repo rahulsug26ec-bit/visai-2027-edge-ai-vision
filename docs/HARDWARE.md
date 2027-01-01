@@ -1,8 +1,8 @@
 # 🔩 Hardware (proposed)
 
-> Status: **DESIGN STAGE**. Parts are selected but not purchased. No wiring or prototype exists yet.
+> Status: **DESIGN STAGE**. Hardware shortlist prepared; final selection and purchasing pending. No wiring or prototype exists yet.
 
-## Proposed components
+## Hardware shortlist (proposed; final selection pending)
 | # | Component | Purpose |
 |:-:|:--|:--|
 | 1 | ESP32-S3 development board (camera-capable, with PSRAM) | Image processing and AI inference |
